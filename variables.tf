@@ -15,6 +15,10 @@ Optional:
     - two_way_channel_arn
     - two_way_channel_role
     - two_way_enabled
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -30,6 +34,11 @@ EOT
     two_way_channel_arn           = optional(string)
     two_way_channel_role          = optional(string)
     two_way_enabled               = optional(bool)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 

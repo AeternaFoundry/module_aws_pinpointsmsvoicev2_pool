@@ -13,5 +13,14 @@ resource "aws_pinpointsmsvoicev2_pool" "pinpointsmsvoicev2_pools" {
   two_way_channel_arn           = each.value.two_way_channel_arn
   two_way_channel_role          = each.value.two_way_channel_role
   two_way_enabled               = each.value.two_way_enabled
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
